@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Job Tracker</title>
+  </head>
+  <body class="bg-[#F8FAFC]">
+    <header class="w-[80%] mx-auto pt-[60px]">
+      <h1 class="font-bold text-[32px] leading-[32px] text-[#002C5C]">
+        Job Application Tracker
+      </h1>
+      <div class="grid grid-cols-3 gap-[16px] pt-[20px] pb-[30px]">
+        <div
+          class="bg-[#FFFFFF] rounded-[8px] border border-[#F1F2F4] p-[20px]"
+        >
+          <p class="font-medium text-[14px] text-[#323B49]">Total</p>
+          <p class="font-bold text-[24px] text-[#002C5C]" id="totalCount">8</p>
+        </div>
+        <div
+          class="bg-[#FFFFFF] rounded-[8px] border border-[#F1F2F4] p-[20px]"
+        >
+          <p class="font-medium text-[14px] text-[#323B49]">Interview</p>
+          <p class="font-bold text-[24px] text-[#10B981]" id="interviewCount">
+            0
+          </p>
+        </div>
+        <div
+          class="bg-[#FFFFFF] rounded-[8px] border border-[#F1F2F4] p-[20px]"
+        >
+          <p class="font-medium text-[14px] text-[#323B49]">Rejected</p>
+          <p class="font-bold text-[24px] text-[#EF4444]" id="rejectedCount">
+            0
+          </p>
+        </div>
+      </div>
+      <hr class="border border-[#E6E7E9] mb-[30px]" />
+    </header>
+
+    <!-- main -->
+    <main class="w-[80%] mx-auto">
+  <div class="flex items-center justify-between">
+    <div class="">
+        <button onclick="toggleStyle('all-filter-btn')"
+          id="all-filter-btn"
+          class=" bg-blue-500 text-white px-[32px] py-[10px] cursor-pointer rounded-[4px] border border-[#64748b50]"
+        >
+          All
+        </button>
+        <button onclick="toggleStyle('interview-filter-btn')"  id="interview-filter-btn" class="py-[9px] px-[13px] text-black border border-[#64748b50] rounded-[4px] cursor-pointer">
+          Interview
+        </button>
+        <button onclick="toggleStyle('rejected-filter-btn')" id="rejected-filter-btn" class="py-[9px] px-[13px] text-black border border-[#64748b50] rounded-[4px]  cursor-pointer">
+          Rejected
+        </button>
+      </div>
+<div>
+  <p>8 jobs</p>
+</div>
+  </div>
+   <section id="filter-section" class="hidden">
+   </section>
+      <section id="cards" class="pt-[16px] space-y-2">
+        <div
+          class="bg-[#FFFFFF] border border-[#F1F2F4] rounded-[8px] p-[24px] flex justify-between "
+        >
+          <div>
+            <h1 class="job-name font-semibold text-[18px] text-[#002C5C]">Mobile First Corp</h1>
+            <p class="job-post text-[16px] leading-[22px] text-[#64748B] pt-[4px]">React Native Developer</p>
+            <p class="text-[14px] leading-[20px] text-[#64748B] py-[20px] times">Remote • Full-time • $130,000 - $175,000</p>
+            <p class="status text-[14px] leading-[20px] bg-[#EEF4FF] text-[#002C5C] py-[8px] px-[12px] rounded-[4px] inline-block">Not Applied</p>
+            <p class="notes text-[14px] leading-[20px] text-[#323B49] pt-[8px] pb-[20px]">
+              Build cross-platform mobile applications using React Native. Work
+              on products used by millions of users worldwide.
+            </p>
+            <div>
+              <button class="border border-[#10B981] rounded-[4px] py-[8px] px-[12px] text-[#10B981] hover:text-white hover:bg-[#10B981] cursor-pointer interview-btn">Interview</button>
+              <button class="border border-[#EF4444] rounded-[4px] py-[8px] px-[12px] text-[#EF4444] hover:text-white hover:bg-red-500 cursor-pointer rejected-btn">Rejected</button>
+            </div>
+          </div>
+          <div>
+            <button class="btn-delete p-[8px] border border-[#F1F2F4] rounded-full cursor-pointer">
+                <img src="./images/Trash.png" alt="delete-btn">
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="bg-[#FFFFFF] border border-[#F1F2F4] rounded-[8px] p-[24px] flex justify-between "
+        >
+          <div>
+            <h1 class="job-name font-semibold text-[18px] text-[#002C5C]">WebFlow Agency</h1>
+            <p class="job-post text-[16px] leading-[22px] text-[#64748B] pt-[4px]">Web Designer & Developer</p>
+            <p class="text-[14px] leading-[20px] text-[#64748B] py-[20px] times">Los Angeles, CA
+ • 
+Part-time 
+•
+ $80,000 - $120,000</p>
+            <p class="status text-[14px] leading-[20px] bg-[#EEF4FF] text-[#002C5C] py-[8px] px-[12px] rounded-[4px] inline-block">Not Applied</p>
+            <p class="notes text-[14px] leading-[20px] text-[#323B49] pt-[8px] pb-[20px]">
+              Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.
+            </p>
+            <div>
+              <button class="border border-[#10B981] rounded-[4px] py-[8px] px-[12px] text-[#10B981] hover:text-white hover:bg-[#10B981] cursor-pointer interview-btn">Interview</button>
+              <button class="border border-[#EF4444] rounded-[4px] py-[8px] px-[12px] text-[#EF4444] hover:text-white hover:bg-red-500 cursor-pointer rejected-btn">Rejected</button>
+            </div>
+          </div>
+          <div>
+            <button class="btn-delete p-[8px] border border-[#F1F2F4] rounded-full cursor-pointer">
+                <img src="./images/Trash.png" alt="delete-btn">
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="bg-[#FFFFFF] border border-[#F1F2F4] rounded-[8px] p-[24px] flex justify-between "
+        >
+          <div>
+            <h1 class="job-name font-semibold text-[18px] text-[#002C5C]">DataViz Solutions</h1>
+            <p class="job-post text-[16px] leading-[22px] text-[#64748B] pt-[4px]">Data Visualization Specialist</p>
+            <p class="text-[14px] leading-[20px] text-[#64748B] py-[20px] times">Boston, MA 
+•
+ Full-time
+ •
+ $125,000 - $165,000</p>
+            <p class="status text-[14px] leading-[20px] bg-[#EEF4FF] text-[#002C5C] py-[8px] px-[12px] rounded-[4px] inline-block">Not Applied</p>
+            <p class="notes text-[14px] leading-[20px] text-[#323B49] pt-[8px] pb-[20px]">
+              Transform complex data into compelling visualizations. Required skills: D3.js, React, and strong analytical thinking.
+            </p>
+            <div>
+              <button class="border border-[#10B981] rounded-[4px] py-[8px] px-[12px] text-[#10B981] hover:text-white hover:bg-[#10B981] cursor-pointer interview-btn">Interview</button>
+              <button class="border border-[#EF4444] rounded-[4px] py-[8px] px-[12px] text-[#EF4444] hover:text-white hover:bg-red-500 cursor-pointer rejected-btn">Rejected</button>
+            </div>
+          </div>
+          <div>
+            <button class="btn-delete p-[8px] border border-[#F1F2F4] rounded-full cursor-pointer">
+                <img src="./images/Trash.png" alt="delete-btn">
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="bg-[#FFFFFF] border border-[#F1F2F4] rounded-[8px] p-[24px] flex justify-between "
+        >
+          <div>
+            <h1 class="job-name font-semibold text-[18px] text-[#002C5C]">CloudFirst Inc</h1>
+            <p class="job-post text-[16px] leading-[22px] text-[#64748B] pt-[4px]">Backend Developer</p>
+            <p class="text-[14px] leading-[20px] text-[#64748B] py-[20px] times">Seattle, WA
+ •
+ Full-time
+ •
+ $140,000 - $190,000</p>
+            <p class="status text-[14px] leading-[20px] bg-[#EEF4FF] text-[#002C5C] py-[8px] px-[12px] rounded-[4px] inline-block">Not Applied</p>
+            <p class="notes text-[14px] leading-[20px] text-[#323B49] pt-[8px] pb-[20px]">
+              Design and maintain scalable backend systems using Python and AWS. Work with modern DevOps practices and cloud infrastructure.
+            </p>
+            <div>
+              <button class="border border-[#10B981] rounded-[4px] py-[8px] px-[12px] text-[#10B981] hover:text-white hover:bg-[#10B981] cursor-pointer interview-btn">Interview</button>
+              <button class="border border-[#EF4444] rounded-[4px] py-[8px] px-[12px] text-[#EF4444] hover:text-white hover:bg-red-500 cursor-pointer rejected-btn">Rejected</button>
+            </div>
+          </div>
+          <div>
+            <button class="btn-delete p-[8px] border border-[#F1F2F4] rounded-full cursor-pointer">
+                <img src="./images/Trash.png" alt="delete-btn">
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="bg-[#FFFFFF] border border-[#F1F2F4] rounded-[8px] p-[24px] flex justify-between "
+        >
+          <div>
+            <h1 class="job-name font-semibold text-[18px] text-[#002C5C]">Innovation Labs</h1>
+            <p class="job-post text-[16px] leading-[22px] text-[#64748B] pt-[4px]">UI/UX Engineer</p>
+            <p class="text-[14px] leading-[20px] text-[#64748B] py-[20px] times">Austin, TX
+ •
+ Full-time
+ •
+ $110,000 - $150,000</p>
+            <p class="status text-[14px] leading-[20px] bg-[#EEF4FF] text-[#002C5C] py-[8px] px-[12px] rounded-[4px] inline-block">Not Applied</p>
+            <p class="notes text-[14px] leading-[20px] text-[#323B49] pt-[8px] pb-[20px]">
+              Create beautiful and functional user interfaces for our suite of products. Strong design skills and frontend development expertise required.
+            </p>
+            <div>
+              <button class="border border-[#10B981] rounded-[4px] py-[8px] px-[12px] text-[#10B981] hover:text-white hover:bg-[#10B981] cursor-pointer interview-btn">Interview</button>
+              <button class="border border-[#EF4444] rounded-[4px] py-[8px] px-[12px] text-[#EF4444] hover:text-white hover:bg-red-500 cursor-pointer rejected-btn">Rejected</button>
+            </div>
+          </div>
+          <div>
+            <button class="btn-delete p-[8px] border border-[#F1F2F4] rounded-full cursor-pointer">
+                <img src="./images/Trash.png" alt="delete-btn">
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="bg-[#FFFFFF] border border-[#F1F2F4] rounded-[8px] p-[24px] flex justify-between "
+        >
+          <div>
+            <h1 class="job-name font-semibold text-[18px] text-[#002C5C]">MegaCorp Solutions</h1>
+            <p class="job-post text-[16px] leading-[22px] text-[#64748B] pt-[4px]">JavaScript Developer</p>
+            <p class="text-[14px] leading-[20px] text-[#64748B] py-[20px] times">New York, NY
+ • 
+Full-time 
+•
+ $130,000 - $170,00</p>
+            <p class="status text-[14px] leading-[20px] bg-[#EEF4FF] text-[#002C5C] py-[8px] px-[12px] rounded-[4px] inline-block">Not Applied</p>
+            <p class="notes text-[14px] leading-[20px] text-[#323B49] pt-[8px] pb-[20px]">
+             Build enterprise applications with JavaScript and modern frameworks. We offer competitive compensation, health insurance, and professional development opportunities.
+            </p>
+            <div>
+              <button class="border border-[#10B981] rounded-[4px] py-[8px] px-[12px] text-[#10B981] hover:text-white hover:bg-[#10B981] cursor-pointer interview-btn">Interview</button>
+              <button class="border border-[#EF4444] rounded-[4px] py-[8px] px-[12px] text-[#EF4444] hover:text-white hover:bg-red-500 cursor-pointer rejected-btn">Rejected</button>
+            </div>
+          </div>
+          <div>
+            <button class="btn-delete p-[8px] border border-[#F1F2F4] rounded-full cursor-pointer">
+                <img src="./images/Trash.png" alt="delete-btn">
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="bg-[#FFFFFF] border border-[#F1F2F4] rounded-[8px] p-[24px] flex justify-between "
+        >
+          <div>
+            <h1 class="job-name font-semibold text-[18px] text-[#002C5C]">StartupXYZ</h1>
+            <p class="job-post text-[16px] leading-[22px] text-[#64748B] pt-[4px]">Full Stack Engineer</p>
+            <p class="text-[14px] leading-[20px] text-[#64748B] py-[20px] times">Remote
+ • 
+Full-time 
+•
+ $120,000 - $160,000</p>
+            <p class="status text-[14px] leading-[20px] bg-[#EEF4FF] text-[#002C5C] py-[8px] px-[12px] rounded-[4px] inline-block">Not Applied</p>
+            <p class="notes text-[14px] leading-[20px] text-[#323B49] pt-[8px] pb-[20px]">
+Join our fast-growing startup and work on our core platform. Experience with Node.js and React required. Great benefits and equity package included.
+            </p>
+            <div>
+              <button class="border border-[#10B981] rounded-[4px] py-[8px] px-[12px] text-[#10B981] hover:text-white hover:bg-[#10B981] cursor-pointer interview-btn">Interview</button>
+              <button class="border border-[#EF4444] rounded-[4px] py-[8px] px-[12px] text-[#EF4444] hover:text-white hover:bg-red-500 cursor-pointer rejected-btn">Rejected</button>
+            </div>
+          </div>
+          <div>
+            <button class="btn-delete p-[8px] border border-[#F1F2F4] rounded-full cursor-pointer">
+                <img src="./images/Trash.png" alt="delete-btn">
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="bg-[#FFFFFF] border border-[#F1F2F4] rounded-[8px] p-[24px] flex justify-between "
+        >
+          <div>
+            <h1 class="job-name font-semibold text-[18px] text-[#002C5C]">TechCorp Industries</h1>
+            <p class="job-post text-[16px] leading-[22px] text-[#64748B] pt-[4px]">Senior Frontend Developer</p>
+            <p class="text-[14px] leading-[20px] text-[#64748B] py-[20px] times">San Francisco, CA
+ • 
+Full-time 
+•
+ $130,000 - $175,000</p>
+            <p class="status text-[14px] leading-[20px] bg-[#EEF4FF] text-[#002C5C] py-[8px] px-[12px] rounded-[4px] inline-block">Not Applied</p>
+            <p class="notes text-[14px] leading-[20px] text-[#323B49] pt-[8px] pb-[20px]">
+             We are looking for an experienced Frontend Developer to build scalable web applications using React and TypeScript. You will work with a talented team on cutting-edge projects.
+            </p>
+            <div>
+              <button class="border border-[#10B981] rounded-[4px] py-[8px] px-[12px] text-[#10B981] hover:text-white hover:bg-[#10B981] cursor-pointer interview-btn">Interview</button>
+              <button class="border border-[#EF4444] rounded-[4px] py-[8px] px-[12px] text-[#EF4444] hover:text-white hover:bg-red-500 cursor-pointer rejected-btn">Rejected</button>
+            </div>
+          </div>
+          <div>
+            <button class="btn-delete p-[8px] border border-[#F1F2F4] rounded-full cursor-pointer">
+                <img src="./images/Trash.png" alt="delete-btn">
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./js/index.js"></script>
+  </body>
+</html>

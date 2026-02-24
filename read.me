@@ -1,0 +1,20 @@
+1. What is the difference between getElementById, getElementsByClassName, and querySelector / querySelectorAll?
+
+ans> getElementById: ID deye akta element dhore,
+getElementsByClassName: Class deye sob element dhore (HTMLCollection, live)
+querySelector: CSS selector deye first match hoa element dhore
+querySelectorAll: CSS selector deye sob match hoa element dhore (NodeList, live নয়)।
+
+2. How do you create and insert a new element into the DOM?
+ans> document.createElement() deye new element create kora hoi, tarpor appendChild() বba insertBefore() deye DOM- e jog kora hoi
+
+3. What is Event Bubbling? And how does it work?
+ans> Event Bubbling হলো একটা ইভেন্ট child element থেকে parent element এর দিকে ধাপে ধাপে চলে যাওয়া। অর্থাৎ, কোনো child element এ ইভেন্ট ঘটলে সেটা automatic parent, grandparent এ propagate হয় যতক্ষণ না stopPropagation() করা হয়।
+
+4. What is Event Delegation in JavaScript? Why is it useful?
+ans> Event Delegation হলো parent element এ ইভেন্ট listener বসানো এবং child element এর ইভেন্ট handle করা।
+ফায়দা: অনেক child element এ আলাদা listener লাগানো লাগে না, কোড হালকা ও performance ভালো হয়।
+
+5. What is the difference between preventDefault() and stopPropagation() methods?
+ans> preventDefault() – ব্রাউজারের default behavior (link click / form submit) রোধ করে।
+stopPropagation() – ইভেন্টের bubbling বা capturing parent element এ যাওয়া বন্ধ করে।
